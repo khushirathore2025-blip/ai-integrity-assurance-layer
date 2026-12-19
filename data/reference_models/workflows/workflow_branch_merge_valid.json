@@ -1,0 +1,117 @@
+{
+  "workflow_id": "wf-branch-merge-002",
+  "workflow_name": "Branch-Merge Ensemble DAG",
+  "created_at_utc": "2026-12-16T18:51:24.123778+00:00",
+  "metadata": {},
+  "events": [
+    {
+      "event_id": "bm-01-input",
+      "workflow_id": "wf-branch-merge-002",
+      "event_type": "INPUT_INGESTION",
+      "timestamp": "2026-12-16T18:51:24.123778+00:00",
+      "parent_event_ids": [],
+      "parent_event_fingerprints": {},
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "eed429c4979e20d7ecba33735e82c8e19190ae49b58619a1e633f0ea31ff946e",
+      "output_fingerprint": "84fa0f4ec510ab7212cba3d3b48a9611623fdf82f68003a1019026edf0ecbd4b",
+      "operation_metadata": {
+        "stage_name": "Input Frame"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "7776faf756f5660b6d77de88a174ecf18eae1cda786438f5d71255fdb6521bd6"
+    },
+    {
+      "event_id": "bm-02-branch-a",
+      "workflow_id": "wf-branch-merge-002",
+      "event_type": "MODEL_INFERENCE",
+      "timestamp": "2026-12-16T18:51:24.123778+00:00",
+      "parent_event_ids": [
+        "bm-01-input"
+      ],
+      "parent_event_fingerprints": {
+        "bm-01-input": "7776faf756f5660b6d77de88a174ecf18eae1cda786438f5d71255fdb6521bd6"
+      },
+      "model_id": "safe_weights.safetensors",
+      "model_version": "1.0.0",
+      "model_fingerprint": "858d1f93af2344dba785b77d8ad9a057acaabfd336918189652722967b2e780f",
+      "input_fingerprint": "84fa0f4ec510ab7212cba3d3b48a9611623fdf82f68003a1019026edf0ecbd4b",
+      "output_fingerprint": "026f7585c4a2a961d14f21badb58d99c8d42f695bbc51599cd412992566e84f3",
+      "operation_metadata": {
+        "stage_name": "Branch A Detector"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "520160645cce407198a9dc4cd39984ecb1f54aa484e0c7c48ccb53613ecf4ac7"
+    },
+    {
+      "event_id": "bm-03-branch-b",
+      "workflow_id": "wf-branch-merge-002",
+      "event_type": "MODEL_INFERENCE",
+      "timestamp": "2026-12-16T18:51:24.123778+00:00",
+      "parent_event_ids": [
+        "bm-01-input"
+      ],
+      "parent_event_fingerprints": {
+        "bm-01-input": "7776faf756f5660b6d77de88a174ecf18eae1cda786438f5d71255fdb6521bd6"
+      },
+      "model_id": "safe_checkpoint.pt",
+      "model_version": "1.0.0",
+      "model_fingerprint": "0a4a4cdec86c330298aebaf7f7c17a5ad537c0397bbbe073cdf437165b143017",
+      "input_fingerprint": "84fa0f4ec510ab7212cba3d3b48a9611623fdf82f68003a1019026edf0ecbd4b",
+      "output_fingerprint": "0d32e473d5a7d71a9be82e1cb82ece8057fb43ccb44a136b87678e3056054d6b",
+      "operation_metadata": {
+        "stage_name": "Branch B Classifier"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "eac8b801f22437761a64993de2d572432b71a531ea38e2c6bd77f285a29e89f7"
+    },
+    {
+      "event_id": "bm-04-merge",
+      "workflow_id": "wf-branch-merge-002",
+      "event_type": "MERGE_FUSION",
+      "timestamp": "2026-12-16T18:51:24.123778+00:00",
+      "parent_event_ids": [
+        "bm-02-branch-a",
+        "bm-03-branch-b"
+      ],
+      "parent_event_fingerprints": {
+        "bm-02-branch-a": "520160645cce407198a9dc4cd39984ecb1f54aa484e0c7c48ccb53613ecf4ac7",
+        "bm-03-branch-b": "eac8b801f22437761a64993de2d572432b71a531ea38e2c6bd77f285a29e89f7"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "6f64392425387cd1893324ed99f894d06d350f806a82dfa8786950351714aa6f",
+      "output_fingerprint": "8beceb39e46f6e69a4c5cb1afdf871e4be4865c553445938c33843fb20fe7076",
+      "operation_metadata": {
+        "stage_name": "Ensemble Fusion"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "6ceafb942488274e0121e92c5dabce8d0681d28967ab86fee9d5d819a69b9eda"
+    },
+    {
+      "event_id": "bm-05-final",
+      "workflow_id": "wf-branch-merge-002",
+      "event_type": "FINAL_PREDICTION",
+      "timestamp": "2026-12-16T18:51:24.123778+00:00",
+      "parent_event_ids": [
+        "bm-04-merge"
+      ],
+      "parent_event_fingerprints": {
+        "bm-04-merge": "6ceafb942488274e0121e92c5dabce8d0681d28967ab86fee9d5d819a69b9eda"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "8beceb39e46f6e69a4c5cb1afdf871e4be4865c553445938c33843fb20fe7076",
+      "output_fingerprint": "e3665a62c6f36915082a5dff88a75144541945c81fb36ad6c24237e130c6093b",
+      "operation_metadata": {
+        "stage_name": "Final Fused Prediction"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "df8107cdfa7a3fd52a16192c0a47aef6cd6e400d81e9ed4d349689cca48e3262"
+    }
+  ],
+  "workflow_fingerprint": "378278459d2d2f1b7a5ddde23f074749b9f4e89123b7dd6eb034853d38469ca5"
+}

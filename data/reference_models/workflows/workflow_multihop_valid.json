@@ -1,0 +1,166 @@
+{
+  "workflow_id": "wf-multihop-001",
+  "workflow_name": "Two-Model CV Pipeline",
+  "created_at_utc": "2026-12-16T18:51:24.111617+00:00",
+  "metadata": {},
+  "events": [
+    {
+      "event_id": "evt-01-input",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "INPUT_INGESTION",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [],
+      "parent_event_fingerprints": {},
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "eed429c4979e20d7ecba33735e82c8e19190ae49b58619a1e633f0ea31ff946e",
+      "output_fingerprint": "eea5c40e3d72a878949ab5ae6f3ce74fb1782398c2859307d7a60ba6ad435acd",
+      "operation_metadata": {
+        "stage_name": "Input Ingestion",
+        "contributor_id": "sensor-cam-01"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "a9c501a283f88ab7cf4c3049132679ae6e9de8d7bd3788ac62954ccc07297384"
+    },
+    {
+      "event_id": "evt-02-preprocess",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "PREPROCESSING",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-01-input"
+      ],
+      "parent_event_fingerprints": {
+        "evt-01-input": "a9c501a283f88ab7cf4c3049132679ae6e9de8d7bd3788ac62954ccc07297384"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "eea5c40e3d72a878949ab5ae6f3ce74fb1782398c2859307d7a60ba6ad435acd",
+      "output_fingerprint": "492430d77be4ecf0e8da32ecdd2afbf8292c54fb469e9f990503c2a49dcc008e",
+      "operation_metadata": {
+        "stage_name": "Resize & Normalize",
+        "contributor_id": "preproc-worker"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "6ed0f5348869a4ef0cb9a3714cd5990875a60bc2edce7d646a1343805ad8f697"
+    },
+    {
+      "event_id": "evt-03-model-a",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "MODEL_INFERENCE",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-02-preprocess"
+      ],
+      "parent_event_fingerprints": {
+        "evt-02-preprocess": "6ed0f5348869a4ef0cb9a3714cd5990875a60bc2edce7d646a1343805ad8f697"
+      },
+      "model_id": "safe_weights.safetensors",
+      "model_version": "1.0.0",
+      "model_fingerprint": "858d1f93af2344dba785b77d8ad9a057acaabfd336918189652722967b2e780f",
+      "input_fingerprint": "492430d77be4ecf0e8da32ecdd2afbf8292c54fb469e9f990503c2a49dcc008e",
+      "output_fingerprint": "6e3870fda42ff5d57f4da2a90ff0a64842c674b839e47429263a9bd041b974ed",
+      "operation_metadata": {
+        "stage_name": "Detector Stage A",
+        "contributor_id": "gpu-node-a"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "0f2b093faf222a3805f05ccf782bd6021913760ea04da0fcdd98f997eac310df"
+    },
+    {
+      "event_id": "evt-04-intermediate",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "INTERMEDIATE_OUTPUT",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-03-model-a"
+      ],
+      "parent_event_fingerprints": {
+        "evt-03-model-a": "0f2b093faf222a3805f05ccf782bd6021913760ea04da0fcdd98f997eac310df"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "6e3870fda42ff5d57f4da2a90ff0a64842c674b839e47429263a9bd041b974ed",
+      "output_fingerprint": "253beb212596310fbbe8579410094397af31866d16504b4f280003b43a99272c",
+      "operation_metadata": {
+        "stage_name": "ROI Crop Buffer",
+        "contributor_id": "router-01"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "a405d83f852172c3c810f1bd3f77842a2712446917df0b0f505514adda6e07bf"
+    },
+    {
+      "event_id": "evt-05-model-b",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "MODEL_INFERENCE",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-04-intermediate"
+      ],
+      "parent_event_fingerprints": {
+        "evt-04-intermediate": "a405d83f852172c3c810f1bd3f77842a2712446917df0b0f505514adda6e07bf"
+      },
+      "model_id": "safe_checkpoint.pt",
+      "model_version": "1.0.0",
+      "model_fingerprint": "0a4a4cdec86c330298aebaf7f7c17a5ad537c0397bbbe073cdf437165b143017",
+      "input_fingerprint": "253beb212596310fbbe8579410094397af31866d16504b4f280003b43a99272c",
+      "output_fingerprint": "001aec20bbe162322468c765c345576959217dd296f7cf5c477c5af0c3a83387",
+      "operation_metadata": {
+        "stage_name": "Classifier Stage B",
+        "contributor_id": "gpu-node-b"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "53f69b25e6ef9ff42c8745bef23dce3f5616087d658fbbeef6eb831dace1b2d1"
+    },
+    {
+      "event_id": "evt-06-postprocess",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "POSTPROCESSING",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-05-model-b"
+      ],
+      "parent_event_fingerprints": {
+        "evt-05-model-b": "53f69b25e6ef9ff42c8745bef23dce3f5616087d658fbbeef6eb831dace1b2d1"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "001aec20bbe162322468c765c345576959217dd296f7cf5c477c5af0c3a83387",
+      "output_fingerprint": "3c86c853fa37faf5c4f6a315cdee0b8f760b83de92ad2c62fe49c7d9b1f1ffc5",
+      "operation_metadata": {
+        "stage_name": "NMS & Thresholding",
+        "contributor_id": "postproc-worker"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "a265be3fd80c191349cde860fc71865888535119af0f4a8dc651d2715c07a66a"
+    },
+    {
+      "event_id": "evt-07-final",
+      "workflow_id": "wf-multihop-001",
+      "event_type": "FINAL_PREDICTION",
+      "timestamp": "2026-12-16T18:51:24.111617+00:00",
+      "parent_event_ids": [
+        "evt-06-postprocess"
+      ],
+      "parent_event_fingerprints": {
+        "evt-06-postprocess": "a265be3fd80c191349cde860fc71865888535119af0f4a8dc651d2715c07a66a"
+      },
+      "model_id": null,
+      "model_version": null,
+      "model_fingerprint": null,
+      "input_fingerprint": "3c86c853fa37faf5c4f6a315cdee0b8f760b83de92ad2c62fe49c7d9b1f1ffc5",
+      "output_fingerprint": "c8d4e096ad543292269d95ce7097b34da47b7d16295329b57a60b532f4d598ba",
+      "operation_metadata": {
+        "stage_name": "Final Prediction",
+        "contributor_id": "api-gateway"
+      },
+      "integrity_status": "VERIFIED",
+      "event_fingerprint": "ad028c8cfe6ce66ea02344cd262128c4dea08cac3c56ebf3016c5a6b179cd9b9"
+    }
+  ],
+  "workflow_fingerprint": "e823ea196714aa28b7378047dc2f8939f26ad775be004fad420faeb977cd6f6a"
+}

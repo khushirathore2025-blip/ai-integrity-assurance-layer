@@ -1,0 +1,10 @@
+{
+  "safe_weights.safetensors": {
+    "sha256": "a1d63273af1719f7d81b13ab1a760bcadc7cd883d2477dc442639f72500c4880",
+    "format": "safetensors"
+  },
+  "safe_checkpoint.pt": {
+    "sha256": "6d30a4f6ea2e7f0b4745632547b084e831e20540611f2823c14513c8ac85b7c8",
+    "format": "pytorch_zip"
+  }
+}

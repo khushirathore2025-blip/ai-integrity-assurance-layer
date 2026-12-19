@@ -1,0 +1,49 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Environment & Secrets (keep template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!data/reference_models/demo_keys/contributor_ed25519_pub.pem
+
+# SQLite Databases & Runtime Data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/users.json
+data/settings.json
+data/uploads/
+data/registry/
+data/reference_models/registered_fingerprints/
+
+# Generated Datasets & Large Model Binaries
+data/sample_datasets/
+*.onnx
+*.bin
+*.torchscript
+
+# Logs, Temporary Files & Exported Reports
+logs/
+*.log
+*.tmp
+reports/*.json
+reports/*.md
+
+# IDE & OS Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

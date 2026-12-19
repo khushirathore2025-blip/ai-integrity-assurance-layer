@@ -1,0 +1,27 @@
+{
+  "inference_id": "INF-2fae06a537ae",
+  "model_sha256": "a1d63273af1719f7d81b13ab1a760bcadc7cd883d2477dc442639f72500c4880",
+  "input_sha256": "eed429c4979e20d7ecba33735e82c8e19190ae49b58619a1e633f0ea31ff946e",
+  "contributor_id": "edge-node-01",
+  "pipeline_stage": "detector_v1",
+  "timestamp_utc": "2026-12-16T18:51:24.091156+00:00",
+  "nonce": "9d3c06bd2b1d43f1ba75f17d32a29596",
+  "predictions": [
+    {
+      "label": "pedestrian",
+      "confidence": 0.99,
+      "bbox": [
+        10,
+        10,
+        120,
+        120
+      ]
+    }
+  ],
+  "image_dimensions": [
+    256,
+    256
+  ],
+  "signature_algorithm": "Ed25519",
+  "signature": "c69f46fb1a4082b57c2deceba620a5408f5eeab79392e6a3dc1a60f8683bc5a9f4be6cb5aa4079819266d1d637293f100eb30d41e147b4b86711ec7d8ac8fd0a"
+}

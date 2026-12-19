@@ -1,0 +1,56 @@
+{
+  "safe_weights.safetensors": {
+    "model_name": "safe_weights.safetensors",
+    "extension": ".safetensors",
+    "container_type": "safetensors",
+    "size_bytes": 205,
+    "sha256": "a1d63273af1719f7d81b13ab1a760bcadc7cd883d2477dc442639f72500c4880",
+    "model_version": null,
+    "architecture_sha256": "a80952e50ca62b2114e096277274c79184a6cdb921cb74ca11c90ff5beda82d7",
+    "weights_sha256": "49ab4bb703cef79b00ef004e95e0bb659a905417eff597bda1312b83a9da661c",
+    "config": {
+      "format": "pt",
+      "architecture": "synthetic_cv_head"
+    },
+    "fingerprint_sha256": "858d1f93af2344dba785b77d8ad9a057acaabfd336918189652722967b2e780f",
+    "contributor_id": "reference-registry",
+    "generated_at_utc": "2026-12-16T18:51:24.055510+00:00",
+    "tensor_count": 1,
+    "total_parameter_count": 16,
+    "total_weight_bytes": 64,
+    "tensors": {
+      "conv.weight": {
+        "dtype": "F32",
+        "shape": [
+          4,
+          4
+        ],
+        "num_params": 16,
+        "byte_len": 64,
+        "sha256": "1532dbe01c62ffed7324545a9c6ac20f8e6bde4309bb16af3545a88f552b8c75"
+      }
+    },
+    "storage_entries": null,
+    "torchscript_code_files": null
+  },
+  "safe_checkpoint.pt": {
+    "model_name": "safe_checkpoint.pt",
+    "extension": ".pt",
+    "container_type": "zip_archive",
+    "size_bytes": 303,
+    "sha256": "6d30a4f6ea2e7f0b4745632547b084e831e20540611f2823c14513c8ac85b7c8",
+    "model_version": "3",
+    "architecture_sha256": "0efe748fa31eab902ab225b40959e84132ce4f06d5a7fd8da0ecf27f3e121167",
+    "weights_sha256": "6d109e3eb520e806de013b62af8b81a402343a8474066eb7b64b32ab489a3676",
+    "config": {},
+    "fingerprint_sha256": "0a4a4cdec86c330298aebaf7f7c17a5ad537c0397bbbe073cdf437165b143017",
+    "contributor_id": "reference-registry",
+    "generated_at_utc": "2026-12-16T18:51:24.069174+00:00",
+    "tensor_count": 0,
+    "total_parameter_count": null,
+    "total_weight_bytes": 0,
+    "tensors": null,
+    "storage_entries": {},
+    "torchscript_code_files": []
+  }
+}

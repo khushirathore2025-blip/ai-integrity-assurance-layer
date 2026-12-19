@@ -1,0 +1,23 @@
+services:
+  ai-integrity-assurance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-integrity-assurance
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      - AI_ASSURANCE_ENV=production
+      - AI_ASSURANCE_AUTH_ENABLED=true
+      - AI_ASSURANCE_ENFORCE_ALLOWED_DIRS=true
+      - AI_ASSURANCE_ALLOWED_DIRS=/app/data,/app/reports
+      - AI_ASSURANCE_AUDIT_DB_PATH=/app/data/audit_logs.db
+      - AI_ASSURANCE_REPORTS_DIR=/app/reports
+      - AI_ASSURANCE_LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
